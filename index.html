@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>U Nairy - Restauracja</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+body{background:#f5f5f5;line-height:1.6;}
+header{position:fixed;top:0;width:100%;background:#fff;padding:15px 40px;box-shadow:0 2px 8px rgba(0,0,0,0.1);z-index:1000;display:flex;justify-content:space-between;align-items:center;}
+nav ul{list-style:none;display:flex;gap:30px;}
+nav a{text-decoration:none;font-weight:bold;text-transform:uppercase;}
+.hamburger{display:none;cursor:pointer;}
+.hamburger div{width:25px;height:3px;background:#000;margin:5px 0;}
+@media(max-width:768px){
+ nav ul{display:none;flex-direction:column;background:#fff;position:absolute;top:60px;right:20px;padding:10px;}
+ .hamburger{display:block;}
+}
+section{padding:100px 40px;min-height:100vh;opacity:0;transition:opacity 1s;}
+.visible{opacity:1;}
+.hero{background:url('https://via.placeholder.com/1600x800') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;}
+.hero h1{font-size:3rem;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,0.7);}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;}
+.gallery img{width:100%;height:200px;object-fit:cover;}
+.opinions{max-width=900px;margin:auto;}
+.opinion{margin-bottom:20px;padding:10px;border:1px solid #ccc;background:#fff;}
+</style>
+</head>
+<body>
+
+<header>
+<h2>U Nairy</h2>
+<div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+<nav>
+ <ul id="nav-list">
+  <li><a href="#home">Strona główna</a></li>
+  <li><a href="#menu">Menu</a></li>
+  <li><a href="#about">O nas</a></li>
+  <li><a href="#gallery">Galeria</a></li>
+  <li><a href="#opinions">Opinie</a></li>
+  <li><a href="#contact">Kontakt</a></li>
+ </ul>
+</nav>
+</header>
+
+<section id="home" class="hero">
+ <h1>Witamy w restauracji U Nairy</h1>
+</section>
+
+<section id="menu">
+ <h2>Menu</h2>
+ <p>Pelmeni domowe, Barszcz czerwony, … </p>
+</section>
+
+<section id="about">
+<h2>O nas</h2>
+<p>Nasza restauracja powstała z pasji do domowej kuchni. Wszystkie dania przygotowujemy ręcznie z naturalnych składników.</p>
+</section>
+
+<section id="gallery">
+<h2>Galeria</h2>
+<div class="gallery">
+ <img src="https://via.placeholder.com/400x300" alt="">
+ <img src="https://via.placeholder.com/400x300" alt="">
+ <img src="https://via.placeholder.com/400x300" alt="">
+</div>
+</section>
+
+<section id="opinions" class="opinions">
+<h2>Opinie klientów</h2>
+<div class="opinion"><p>„Przepyszne pierożki! Jak u babci.”</p></div>
+<div class="opinion"><p>„Bardzo miła obsługa i świeże jedzenie. Polecam!”</p></div>
+</section>
+
+<section id="contact">
+<h2>Kontakt</h2>
+<p>Adres: ul. Przykładowa 10, 00-000 Miasto</p>
+<p>Telefon: +48 123 456 789</p>
+<p>E-mail: kontakt@unairy.pl</p>
+</section>
+
+<script>
+function toggleMenu(){
+ const nav=document.getElementById('nav-list');
+ nav.style.display=(nav.style.display==='flex')?'none':'flex';
+}
+const sections=document.querySelectorAll('section');
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('visible');}
+ });
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+</script>
+
+</body>
+</html>
